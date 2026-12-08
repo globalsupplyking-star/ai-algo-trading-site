@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="How AI Algo Trading handles Google Drive data and OAuth credentials.">
+  <title>Privacy policy · AI Algo Trading</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="wrap">
+    <a class="wordmark" href="./">AI Algo Trading</a>
+    <nav aria-label="Main navigation"><a href="./">Home</a><a href="#contact">Privacy contact</a></nav>
+  </header>
+  <main id="main" class="wrap policy">
+    <h1>Privacy policy</h1>
+    <p class="intro">This policy describes how AI Algo Trading uses Google Drive data during its current testing and what would change if user OAuth were enabled in GitHub Actions.</p>
+    <section>
+      <h2>Data accessed and why</h2>
+      <p>The workflow reads selected strategy documents and relevant Drive metadata, including file names, IDs, file types, folder membership, and processing state. It uses document contents to extract rules, produce specifications and Python, run supported backtests, and prepare execution reports. Source excerpts and derived results may appear in those outputs.</p>
+      <p>The local OAuth utility requests <code>drive.readonly</code> to discover and read existing content, <code>drive.metadata</code> to update file and folder metadata such as parents, and <code>drive.file</code> to create and manage files the app creates or has been granted access to. If narrower permissions fail and the user explicitly chooses the fallback, the utility can request <code>drive</code> for full Drive access. Google grants certain scopes account-wide. Application logic targets the configured Strategy_Inbox, selected strategy documents, and files it creates for the workflow.</p>
+      <p>The local verification flow uploads and moves one isolated temporary file, then moves that file to Trash. This public website has no Google sign-in or document upload interface.</p>
+    </section>
+    <section>
+      <h2>Storage, retention and credential security</h2>
+      <p>The Windows utility uses Google’s browser-based authorization and stores the refresh credential outside the repository under Windows current-user DPAPI protection. It does not intentionally log access tokens, refresh tokens, or client secrets. Local credential storage persists until the user removes the credential file. Google may separately expire or revoke the grant.</p>
+      <p>Original documents remain in Drive. The existing private GitHub Actions test workflow can process authorized Drive documents on its runners and save generated specifications, code, results, and execution logs as private workflow artifacts. Artifacts and logs remain subject to the repository’s GitHub retention settings and can be removed by an authorized administrator. The application does not specify a shorter fixed retention period for them.</p>
+      <p>Hosted user OAuth is planned. If enabled, the workflow would use a GitHub Actions secret for the OAuth credential and a short-lived access token to retrieve selected documents, manage their processing folders, and upload consolidated reports. Before access is enabled for new uses, this policy and the applicable consent disclosures will be reviewed.</p>
+    </section>
+    <section>
+      <h2>Service providers and Limited Use</h2>
+      <p>Google provides OAuth authorization, Drive storage, and the Drive API. GitHub hosts this public information site and the separate private automation workflow. Drive-derived data is used only for the described user-facing processing, reporting, support with specific consent, and permitted security or legal purposes. Google user data is not sold or used for advertising, creditworthiness, lending, or general-purpose AI model training.</p>
+      <p>Use and transfer of information received from Google APIs follow the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including its Limited Use requirements. Human access is limited to circumstances permitted by that policy, such as specific affirmative consent, security investigations, or legal requirements.</p>
+    </section>
+    <section>
+      <h2>Revoke access or request deletion</h2>
+      <p>Remove AI Algo Trading’s access in <a href="https://myaccount.google.com/connections">Google Account connections</a>. To remove the local credential as well, delete <code>%LOCALAPPDATA%\AI_Algo_Trading\google-drive-oauth.dpapi</code> from the Windows profile that authorized it. Previously generated files remain available until separately deleted.</p>
+      <p>You can remove your source files and reports directly in Drive. For copies, artifacts, or logs controlled by the project, contact support with the file name or run ID and request deletion. Do not include a strategy document, credential, or other confidential information in your request.</p>
+    </section>
+    <section id="contact">
+      <h2>Privacy contact</h2>
+      <p>For privacy questions, access requests, or deletion requests, email <a href="mailto:aialgotrading.support@gmail.com">aialgotrading.support@gmail.com</a>.</p>
+    </section>
+  </main>
+  <footer class="wrap"><a href="./">AI Algo Trading homepage</a></footer>
+</body>
+</html>

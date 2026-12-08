@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="AI Algo Trading processes supported strategy documents, generates Python, and runs research backtests.">
+  <title>AI Algo Trading</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="wrap">
+    <a class="wordmark" href="./">AI Algo Trading</a>
+    <nav aria-label="Main navigation">
+      <a href="privacy.html">Privacy policy</a>
+      <a href="#support">Support</a>
+    </nav>
+  </header>
+  <main id="main" class="wrap">
+    <section class="hero">
+      <h1>AI Algo Trading</h1>
+      <p class="intro">Turn documented trading rules into a structured specification, reviewable Python, and reproducible backtest results.</p>
+      <p class="boundary">Research and simulation only. The application does not currently execute live trades.</p>
+    </section>
+    <section class="narrative" aria-labelledby="workflow">
+      <h2 id="workflow">From strategy document to backtest</h2>
+      <p>The workflow retrieves a specifically selected strategy document and screens its rules. For supported formats, it generates an evidence-backed JSON specification and deterministic Python. Unsupported or ambiguous rules require review.</p>
+      <p>The research project includes historical backtesting tools. The document-to-code automation currently verifies the supported synthetic SMA fixture in an isolated backtest. Synthetic results test the workflow and do not establish profitability.</p>
+    </section>
+    <section class="narrative" aria-labelledby="drive">
+      <h2 id="drive">How Google Drive is used</h2>
+      <p>Google Drive supplies selected strategy documents and their folder metadata. The local Windows setup uses Google’s browser consent screen. Folder access and temporary upload and movement have been verified with a designated test file.</p>
+      <p>User-based OAuth has not yet been connected to GitHub Actions. That planned integration would use authorized Drive access to move selected files through the workflow and publish verified reports to the existing Drive folders.</p>
+    </section>
+    <section id="support" class="narrative" aria-labelledby="support-heading">
+      <h2 id="support-heading">Support</h2>
+      <p>Email <a href="mailto:aialgotrading.support@gmail.com">aialgotrading.support@gmail.com</a> for application support. See the <a href="privacy.html">privacy policy</a> for data access, retention, revocation, and deletion.</p>
+    </section>
+  </main>
+  <footer class="wrap"><a href="privacy.html">Privacy policy</a><a href="#support">Support</a></footer>
+</body>
+</html>
